@@ -18,7 +18,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/components/ui/*": ["./components/ui/*"] // Add this line
     }
   }
 }
