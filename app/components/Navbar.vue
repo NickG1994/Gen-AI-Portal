@@ -1,5 +1,5 @@
 <template>
-  <header class="bg-white shadow-md">
+  <header v-if="isAuthenticated" class="bg-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-16 items-center">
         <!-- Logo -->
@@ -16,13 +16,16 @@
         </nav>
 
         <!-- Right side (e.g., buttons) -->
-        <div class="hidden md:flex items-center space-x-4">
+        <div v-if="isAuthenticated" class="hidden md:flex items-center space-x-4">
           <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
             Sign In
           </button>
           <button class="px-4 py-2 border rounded hover:bg-gray-100">
             Sign Up
           </button>
+        </div>
+        <div v-else>
+
         </div>
 
         <!-- Mobile menu button -->
@@ -52,7 +55,11 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import {useMyAuthStore} from '~/store/Auth'
+const myAuthStore = useMyAuthStore();
+const {
+  isAuthenticated
+} = storeToRefs(myAuthStore)
 
 const mobileMenuOpen = ref(false)
 </script>

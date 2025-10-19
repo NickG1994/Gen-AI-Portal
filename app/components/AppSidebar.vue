@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useMyAuthStore } from '~/store/Auth'
+const useMyAuth = useMyAuthStore()
+const {isAuthenticated} = storeToRefs(useMyAuth)
 import { ref } from "vue"
 import {
   Sidebar,
@@ -11,7 +14,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-const generateOpen = ref(true)
+const generateOpen = ref(false)
 const libraryOpen = ref(false)
 
 const mainItems = [{ title: "Dashboard", url: "/" }]
@@ -30,7 +33,7 @@ const seed = ref("")
 </script>
 
 <template>
-  <Sidebar class="flex flex-col h-full border-r bg-white shadow-sm">
+  <Sidebar v-if="isAuthenticated" class="flex flex-col h-full border-r bg-white shadow-sm">
     <!-- HEADER -->
     <header class="flex items-center gap-3 p-4 border-b shadow-sm">
       <svg width="36" height="36" viewBox="0 0 49 40" fill="none" xmlns="http://www.w3.org/2000/svg">

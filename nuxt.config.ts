@@ -8,13 +8,14 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon',
     'shadcn-nuxt',
+    '@pinia/nuxt'
   ],
   shadcn: {
     prefix: '',
     componentDir: './components/ui',
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(),],
   },
   css: ['./app/assets/css/tailwind.css'],
 })
