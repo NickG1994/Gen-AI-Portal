@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 
 export const useMyAuthStore = defineStore('myAuthStore',{
   state: () => ({ 
-    isAuthenticated: true,
+    isAuthenticated: false,
     userName: '',
     password: '',
     userEmail: '',
